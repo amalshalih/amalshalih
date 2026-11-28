@@ -50,6 +50,21 @@ Knowledge base ini dirancang secara terstruktur agar dapat digunakan dan dikolab
 
 ---
 
+## 📦 Struktur Repository
+
+```
+amalshalih/
+├── .openkb/   # Knowledge base / dokumentasi operasional yayasan
+├── website/   # Git submodule → amalshalih/amalshalih.github.io (source code website)
+├── assets/    # Aset publik repo (banner)
+├── CODEOWNERS
+└── README.md
+```
+
+> `website/` adalah **git submodule**, bukan folder biasa. Perubahan kode website dilakukan di repo `amalshalih/amalshalih.github.io`, lalu pointer commit diperbarui di repo ini. Dokumentasi teknisnya ada di [repo website: `.openkb/README.md`](https://github.com/amalshalih/amalshalih.github.io/blob/main/.openkb/README.md) (tersedia lokal di `website/.openkb/README.md`) dan di [`.openkb/40-it-teknis/website/`](.openkb/40-it-teknis/website/README.md).
+
+---
+
 ## 📁 Struktur Pengetahuan OpenKB (`.openkb/`)
 
 Seluruh pengetahuan dan pedoman operasional yayasan disimpan di dalam folder [**.openkb/**](https://github.com/amalshalih/amalshalih/tree/main/.openkb):
@@ -80,11 +95,11 @@ Seluruh pengetahuan dan pedoman operasional yayasan disimpan di dalam folder [**
 ├── 40-it-teknis/
 │   ├── infrastructure.md / security.md # IT infrastruktur & panduan keamanan 2FA
 │   ├── credentials.md                  # Panduan password manager (restricted)
-│   ├── ARCHITECTURE.md                 # Keputusan arsitektur website Astro v6 + Cloudflare
-│   ├── cms-integration.md              # Integrasi Astro dengan Sanity CMS
-│   ├── deployment.md / commit-strategy.md # Panduan deploy & aturan commit git
-│   ├── email-system.md                 # Setup teknis perutean email di Cloudflare
-│   └── [audit files & guides]          # Audit teknis & panduan troubleshooting error
+│   ├── branch-protection-setup.md      # Proteksi branch & kontrol akses
+│   └── website/                        # Dokumentasi teknis website (bukan source code)
+│       ├── 10-arsitektur/              # ARCHITECTURE.md, audit, email-system.md
+│       ├── 20-cms-dan-konten/          # cms-integration.md, DATA_SOURCES.md, dll
+│       └── 30-deploy/                  # deployment.md, commit-strategy.md, dll
 ├── 50-legal/
 │   ├── privacy-policy.md               # Kebijakan privasi (UU PDP No. 27 Tahun 2022)
 │   ├── terms-of-service.md             # Ketentuan layanan untuk website
@@ -112,10 +127,24 @@ Seluruh pengetahuan dan pedoman operasional yayasan disimpan di dalam folder [**
 
 ---
 
-## 🛠️ Hubungan dengan Project Lain
+## 🔗 Source Code Website (`website/`)
 
-### **[amalshalih.github.io](https://github.com/amalshalih/amalshalih.github.io)**
-> Codebase website resmi Yayasan ASIB (Astro v6 + Tailwind v4 + Cloudflare Workers + Sanity CMS). Website mem-fetch data berita/kegiatan secara dinamis menggunakan Sanity CMS.
+### **[amalshalih/amalshalih.github.io](https://github.com/amalshalih/amalshalih.github.io)**
+
+> Codebase website resmi Yayasan ASIB (Astro v6 + Tailwind v4 + Cloudflare Workers + Sanity CMS). Di repo ini tersedia sebagai **git submodule** pada path `website/` (branch `main`, pinned ke commit tertentu).
+
+```bash
+# Clone repo ini beserta submodule
+git clone --recurse-submodules git@github.com:amalshalih/amalshalih.git
+
+# Atau pada clone yang sudah ada
+git submodule update --init --recursive
+```
+
+Aturan untuk operator & AI agent:
+
+- `website/` = **source code**; `.openkb/40-it-teknis/website/` = **dokumentasi teknis**.
+- Gunakan `git -C website ...` untuk memeriksa kode website. Commit perubahan kode **di repo website**, lalu perbarui pointer submodule di repo ini.
 
 ---
 

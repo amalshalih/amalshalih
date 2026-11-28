@@ -18,6 +18,11 @@
 # =============================================================================
 # WEBSITE CODE & CONFIGURATION
 # =============================================================================
+# Website source is pinned as a git submodule; the parent repo tracks only the
+# gitlink. Files inside website/ are owned by the website repository's CODEOWNERS.
+website                       @it-amma
+.gitmodules                   @it-amma
+
 # All source code requires IT review
 src/**                        @it-amma
 

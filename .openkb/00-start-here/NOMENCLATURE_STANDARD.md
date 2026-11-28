@@ -1,7 +1,7 @@
 # 📝 Nomenklatur & Naming Convention — Yayasan ASIB
 
 > **Status:** ✅ **STANDARD** — Wajib diikuti untuk semua dokumen baru  
-> **Last Updated:** 9 Juni 2026  
+> **Last Updated:** 29 November 2026  
 > **Audience:** Operator, IT Team, AI Agents  
 > **Purpose:** Konsistensi penamaan file, folder, dan dokumentasi
 
@@ -169,6 +169,18 @@ Nama file harus menjelaskan isi konten tanpa perlu membuka file
 - `50-` → Legal & compliance
 - `60-` → AI agents & automation
 - `90-` → Archive
+
+### Repository Submodules
+
+External repositories pinned as submodules use the **product name in kebab-case** at the repository root, not the GitHub repository name:
+
+```
+✅ website/                        # → amalshalih/amalshalih.github.io
+❌ amalshalih.github.io/           # GitHub Pages artifact name, contains a dot
+❌ .openkb/40-it-teknis/website/    # reserved for documentation
+```
+
+The `.gitmodules` section name follows the path (`[submodule "website"]`). Track the default branch explicitly with `git submodule add -b main`.
 
 ---
 
@@ -386,8 +398,9 @@ Before committing documentation:
 
 **Maintained by:** IT Team & Documentation Working Group  
 **Review Schedule:** Quarterly  
-**Next Review:** September 2026  
-**Version:** 1.0 (Initial Standard)
+**Last Updated:** 29 November 2026  
+**Next Review:** 29 Mei 2027  
+**Version:** 1.1 (Submodule path convention)
 
 ---
 

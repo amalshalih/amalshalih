@@ -27,6 +27,14 @@ Before taking any action, you must ingest and index the following folders in `.o
 7. **`60-ai-agents/`** — AI agent guidelines, best practices, and workflow guides
 8. **`90-archive/`** — Archive procedures
 
+### Website Source Submodule
+
+- `website/` is a git submodule pinned to `amalshalih/amalshalih.github.io` (branch `main`).
+- `.openkb/40-it-teknis/website/` is the central technical documentation; `website/.openkb/` is the documentation inside the website repository.
+- To inspect or edit website code, use `git -C website ...` (or `cd website`). Never commit website source changes from the parent repository.
+- Commit code changes in the website repository, then update the submodule pointer in this repository.
+- If the submodule is missing, ask the operator to run `git submodule update --init --recursive`.
+
 ---
 
 ## 🔒 Security & Access Rules
@@ -71,7 +79,7 @@ Your core directives:
 
 ---
 
-**Last Updated:** 7 Juni 2026  
+**Last Updated:** 29 November 2026  
 **Maintained by:** timitasib@gmail.com (IT/Teknis)  
 **Next Review:** 7 Desember 2026
 

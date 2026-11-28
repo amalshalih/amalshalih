@@ -4,7 +4,7 @@
 > **Audience:** Operator (manusia) + AI Agent + Consumer (dengan authorization)  
 > **Framework:** Based on [ainjiner/openkb](https://github.com/ainjiner/openkb)  
 > **Status:** ✅ **ACTIVE** — Production Ready  
-> **Last Updated:** 8 Juni 2026
+> **Last Updated:** 29 November 2026
 
 ---
 
@@ -301,21 +301,22 @@ These docs are **RESTRICTED** (IT/Pengurus only):
 ## 📚 Related Resources
 
 - **Framework:** [ainjiner/openkb](https://github.com/ainjiner/openkb)
-- **Website KB (teknis):** `github.com/amalshalih/amalshalih.github.io/.openkb/` — dokumentasi teknis website
+- **Website source (pinned):** `website/` → `github.com/amalshalih/amalshalih.github.io` (git submodule, branch `main`)
+- **Website technical KB:** `.openkb/40-it-teknis/website/` (terpusat) dan `website/.openkb/` (dalam repo website)
 - **Trello:** Yayasan ASIB boards (4 boards)
 - **Google Drive:** Workspace ASIB structure
 - **Email:** Cloudflare Email Routing
 
-### Integrasi Website ↔ OpenKB
+### Integrasi OpenKB → Website
 
-Untuk akses silang, repo website (`amalshalih.github.io`) dapat me-submodule repo ini ke `.openkb/amalshalih/`:
+Repo ini mem-pinned source code website sebagai submodule di root:
 
 ```bash
-cd amalshalih.github.io
-git submodule add https://github.com/amalshalih/amalshalih.git .openkb/amalshalih
+git submodule add -b main git@github.com:amalshalih/amalshalih.github.io.git website
+git submodule update --init --recursive
 ```
 
-Atau secara selektif dengan sparse checkout ke subdirektori tertentu (misal `40-it-teknis/`).
+Arah sebaliknya (website me-submodule repo ini) **tidak dipakai** untuk menghindari siklus submodule. Dokumentasi teknis dibaca dari `.openkb/40-it-teknis/website/`; source code dibaca dari `website/`.
 
 ---
 
@@ -329,9 +330,9 @@ Atau secara selektif dengan sparse checkout ke subdirektori tertentu (misal `40-
 
 ---
 
-**Last Updated:** 8 Juni 2026  
+**Last Updated:** 29 November 2026  
 **Maintained by:** timitasib@gmail.com (IT/Teknis)  
-**Next Review:** 8 Desember 2026
+**Next Review:** 29 Mei 2027
 
 ---
 
@@ -340,22 +341,22 @@ Atau secara selektif dengan sparse checkout ke subdirektori tertentu (misal `40-
 
 ## 🌐 Website Technical Documentation
 
-Website-specific technical documentation for `amalshalih.github.io` is maintained in:
+Tiga path yang berbeda — jangan tertukar:
 
-**`40-it-teknis/website/`**
+| Path | Isi | Repo asal |
+|------|-----|-----------|
+| `website/` | Source code Astro (git submodule, pinned commit) | `amalshalih/amalshalih.github.io` |
+| `website/.openkb/` | Dokumentasi teknis di repo website | `amalshalih/amalshalih.github.io` |
+| `.openkb/40-it-teknis/website/` | Dokumentasi teknis terpusat (OpenKB) | `amalshalih/amalshalih` |
 
-This includes:
+Dokumentasi teknis terpusat mencakup:
 - **Architecture decisions** (Astro v6 + Cloudflare Workers)
 - **CMS integration** (Sanity CMS strategy & implementation)
 - **Deployment procedures** (Cloudflare Workers, commit strategy)
 - **Email system setup** (Cloudflare Email Routing)
 - **Monitoring & observability** (Sentry, Spotlight)
 
-**Access in website repository:** Via git submodule at `.openkb/`
-
-**For AI Agents:** Full technical context available at:
-- Central: `https://github.com/amalshalih/amalshalih/.openkb/40-it-teknis/website/`
-- Website mirror: `.openkb/` (symlinked in website repo)
+**For AI Agents:** Baca dokumentasi dari `.openkb/40-it-teknis/website/`, baca kode dari `website/` dengan `git -C website ...`. Jangan commit perubahan kode website dari repo induk.
 
 ---
 
@@ -370,6 +371,6 @@ Contains:
 - **Donor FAQ** — Frequently asked questions from donors
 - **Volunteer Guide** — How to join as volunteer
 
-**Access:** Via git submodule at `docs/` in website repository
+**Access:** Tersedia pula sebagai `docs/` di repo website (folder biasa, bukan submodule)
 
 ---

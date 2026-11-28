@@ -1,7 +1,8 @@
 # Technical Knowledge Base — Website Yayasan ASIB
 
-> **Terakhir diperbarui:** 8 Juni 2026  
-> **Repo:** `amalshalih/amalshalih.github.io` — **hanya berisi dokumentasi teknis website**  
+> **Terakhir diperbarui:** 29 November 2026  
+> **Repo:** `amalshalih/amalshalih.github.io` — source code website + dokumentasi teknis `.openkb/`  
+> **Akses dari repo induk:** git submodule pada `website/` (branch `main`, pinned commit)  
 > **Dokumentasi organisasi yayasan:** [`amalshalih/amalshalih/.openkb/`](https://github.com/amalshalih/amalshalih/tree/main/.openkb)
 
 ---
@@ -48,4 +49,4 @@ Workflow deployment, konvensi commit, dan tool debugging (Spotlight). Target: **
 ---
 
 > **Catatan:** OpenKB organisasi yayasan (SOP, template, legal, AI agents, panduan media, dll.) tersedia di [`amalshalih/amalshalih/.openkb/`](https://github.com/amalshalih/amalshalih/tree/main/.openkb).  
-> **Integrasi masa depan:** `.openkb/` website dapat me-submodule `amalshalih/amalshalih/.openkb/` ke subdirektori `amalshalih/` untuk akses silang.
+> **Integrasi:** Repo induk mem-pinned repo website sebagai submodule di `website/`. Folder ini adalah dokumentasi terpusat; source code ada di `website/`. Submodule balik dari website ke repo induk tidak disarankan karena membentuk siklus.
